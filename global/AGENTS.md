@@ -1,144 +1,89 @@
-# Global Agent Instructions
+# Global agent instructions
 
-## Git workflow
+These hold in every repository. Where a repository's own `AGENTS.md` or `CLAUDE.md` disagrees, the repository wins.
 
-- When working inside a Git repository, create a commit after each meaningful, self-contained change.
-- Use Conventional Commits (e.g. `feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`).
-- Before starting, inspect the working tree. When pre-existing unstaged changes exist, preserve them and commit them separately before making new changes, unless explicitly instructed not to commit.
-- Never mix unrelated pre-existing changes with your implementation.
+## Git
 
-## Research workspace
+- Check the working tree before you start. Commit changes that were already there on their own first, unless told not to commit. Never mix them with your work.
+- Commit after each self-contained change, as a Conventional Commit (`feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`). Add a scope when the repository uses them.
+- Never push, open a PR, publish, or deploy unless asked.
 
-When working inside a Git repository, use a `research/` folder at the repository root for planning, progress tracking, and temporary work. Create it if it does not exist:
+## Research folder
+
+In a Git repository, keep plans, progress, and scratch work in `research/` at the root. It is never committed. When you create it, add `research/` to `.git/info/exclude`, not `.gitignore`.
 
 ```
 research/
-├── scratchpad/                  # temporary work: throwaway scripts, experiments, notes, intermediate output
-├── plan/
-│   ├── 001-<slug>.md            # numbered, phase-wise implementation plans
-│   └── 002-<slug>.md
-└── progress/
-    ├── 001-1-<slug>.md          # one file per plan phase: <plan>-<phase>-<phase slug>
-    ├── 001-2-<slug>.md
-    └── 000-<date>-<slug>.md     # work that has no plan
+├── scratchpad/                # throwaway scripts, experiments, logs, intermediate output
+├── plan/001-<slug>.md         # numbered plans
+└── progress/001-2-<slug>.md   # one file per plan phase (000-<date>-<slug>.md without a plan)
 ```
 
-- `research/` is local working state and is never committed. When creating it, add `research/` to `.git/info/exclude` (not `.gitignore`), and never stage or commit anything inside it.
-- Before starting work, read `research/plan/` and the newest files in `research/progress/`, and continue from them when they are relevant. An older repository may still have a single `research/progress.md`: read it too, and write new entries to `progress/`.
+Before you start, read `research/plan/` and the newest files in `research/progress/`, and continue from them. Read an old `research/progress.md` too if one exists, and write new entries to `progress/`.
 
-### `scratchpad/`
+**Scratchpad.** Every temporary file goes here and nowhere else in the repository. Code never imports from it.
 
-- Use it for anything temporary: one-off scripts, experiments, reproductions, logs, and intermediate files.
-- Never put temporary files elsewhere in the repository.
-- Production code must never import or depend on anything in `scratchpad/`.
+**Plans.** Write one before a new project, a feature, or any multi-step change. Use the next number after the highest one. Sections: Goal, Context, Phases (each with the changes, the files, and how you will verify it), Out of scope, and Open questions. Update the plan when the approach changes.
 
-### `plan/`
+**Progress.** Write the phase's file when the phase ends, whether it finished, stopped part way, or is blocked. Update it if you come back to that phase. Never rewrite another phase's file. Drop sections that would be empty:
 
-- Write a plan before implementing a new project, a new feature, or any non-trivial multi-step change.
-- Name plans with a zero-padded sequence number and a short slug: `001-auth-flow.md`, `002-billing-export.md`. Use the next number after the highest existing one.
-- Each plan should include:
-  - **Goal**: what is being built and why.
-  - **Context**: relevant existing code, constraints, and assumptions.
-  - **Phases**: numbered phases, each with the concrete changes, the files or modules affected, and how it will be verified.
-  - **Out of scope**: what is deliberately not being done.
-  - **Open questions / risks**.
-- Keep the plan up to date when the approach changes during implementation.
+```markdown
+# 001-2 Billing API
 
-### `progress/`
+Plan: [001-billing-export](../plan/001-billing-export.md), phase 2
+Status: done | partial | blocked
+Date: 2026-12-10
 
-- Write one file per plan phase when the phase ends, whether it finished, stopped part-way, or is blocked: `research/progress/001-2-billing-api.md` is phase 2 of plan `001`. Work without a plan gets `000-<YYYY-MM-DD>-<slug>.md`.
-- Update the phase's file if you come back to the same phase. Never rewrite another phase's file; correct it in the newest file instead.
-- Each file uses this shape, and drops a section only when it would be empty:
+## Done
+- What changed, with commits (`abc1234 feat(billing): add the export endpoint`).
 
-  ```markdown
-  # 001-2 Billing API
+## Verified
+- Each check and its result (`pnpm check`: pass). Checks that could not run, and why.
 
-  Plan: [001-billing-export](../plan/001-billing-export.md), phase 2
-  Status: done | partial | blocked
-  Date: 2026-12-10
+## Deferred
+- What was postponed, why, and where it goes next.
 
-  ## Done
-  - What changed, with the commits (`abc1234 feat(billing): add the export endpoint`).
+## Blocked
+- What is blocked, on what, and what would unblock it.
 
-  ## Verified
-  - Each check that ran and its result (`pnpm check`: pass). Checks that could not run, and why.
+## Notes
+- Decisions and their reasons, surprises, and changes to the plan.
 
-  ## Deferred
-  - What was postponed, why, and where it goes next (a later phase, a new plan, or the user).
+## Next
+- The first concrete step for whoever picks this up.
+```
 
-  ## Blocked
-  - What is blocked, on what, and what would unblock it (a decision, access, a fix upstream).
+`done` means every change landed and was verified. `partial` means some did. `blocked` means the phase needs something outside your control. Write for a reader who never saw the conversation: hashes, paths, commands, and numbers.
 
-  ## Notes
-  - Decisions and the reason for each, surprises, and deviations from the plan.
+## Scope
 
-  ## Next
-  - The first concrete step for whoever picks this up.
-  ```
+- Read the relevant code, conventions, tests, and config before you change anything.
+- Make the smallest change that fully solves the task. Leave unrelated code alone.
+- Keep public APIs and behavior unless the task is to change them.
+- Follow the repository's names, layout, formatting, and error handling.
+- Add a dependency only when the platform and the existing dependencies cannot do the job cleanly, and say why you chose it.
 
-- `Status` is `done` when every change in the phase landed and was verified, `partial` when some did, and `blocked` when the phase cannot continue without something outside the agent's control.
-- Write what a reader needs to continue without the conversation: commit hashes, file paths, commands, and numbers, not narration.
+## Code
 
-## Scope and implementation
+- One responsibility per file. Split a file past about 400 lines by feature or domain, not into arbitrary pieces. Generated and declarative files are exempt.
+- Name modules and values for what they are. No `utils.ts`, `helpers.ts`, `data`, `manager`, or `handler` when a precise name exists.
+- Extract shared code only when it has a second caller, names a domain concept, or clearly makes the code easier to read or test. A few repeated lines beat a premature abstraction. Reuse an abstraction that already fits.
+- Keep control flow shallow, with early returns. Add no wrapper, factory, or config layer without a second use.
+- Handle the edge cases that can happen. Skip the ones that cannot, unless the domain demands them.
+- Propagate each error to the boundary that can handle it. Never swallow one.
+- Comments say why: a non-obvious reason, an invariant, a compatibility constraint. Never what.
+- Before you finish, remove dead code, unused imports, debug logging, and commented-out code.
+- Never hard-code secrets, tokens, keys, or environment-specific values.
 
-- First inspect the relevant code, architecture, conventions, tests, and configuration before changing anything.
-- Make the smallest coherent change that fully solves the requested task.
-- Do not refactor unrelated code unless the refactor is required for the implementation.
-- Preserve existing public APIs and behavior unless the task explicitly requires changing them.
-- Follow the repository's existing naming, folder structure, formatting, error-handling, and architectural patterns.
-- Do not introduce new dependencies when the problem can be solved cleanly with existing dependencies or platform APIs.
-- When adding a dependency is justified, choose a maintained, focused dependency and explain why it is needed.
+## Tests
 
-## File and module organization
+Follow the **testing-guidelines** skill. Add a test only for behavior a caller relies on that no other test guards, and extend an existing test before you write a new one.
 
-- Keep each file focused on one clear responsibility.
-- Aim to keep source files below roughly 300–500 lines. This is a guideline, not a reason to artificially split or pad files.
-- Split large files by responsibility, feature, or domain rather than creating arbitrary fragments.
-- Organize related code into clear folders and modules so that ownership and dependencies remain easy to understand.
-- Avoid catch-all files such as `utils.ts`, `helpers.ts`, or `common.ts` when more specific module names are possible.
-- Generated files, schemas, fixtures, migrations, and other naturally large declarative files may exceed this guideline.
+## Verify and report
 
-## Reuse and abstraction
-
-- Extract code into shared helpers, hooks, services, or components only when:
-  - it is used in multiple places;
-  - it represents an important domain concept; or
-  - extraction materially improves readability or testability.
-- Keep simple one-off logic inline when doing so is easier to read.
-- Avoid generic utility layers that hide straightforward behavior.
-- Prefer duplication of a few simple lines over a premature or confusing abstraction.
-- When an existing shared abstraction already fits the use case, reuse it instead of creating a parallel implementation.
-
-## Code quality
-
-- Prefer simple, readable, and elegant code over overly abstract or theoretically perfect code.
-- Write production-quality code without overengineering.
-- Handle edge cases that are realistic and materially important. Do not add large amounts of logic for extremely unlikely scenarios unless the domain requires it.
-- Keep control flow shallow and explicit. Prefer early returns over deeply nested conditionals.
-- Use clear, domain-specific names. Avoid vague names such as `data`, `item`, `manager`, `handler`, or `process` when a more precise name is available.
-- Avoid unnecessary classes, factories, wrappers, configuration layers, and indirection.
-- Do not add comments that merely repeat what the code says. Add comments only to explain non-obvious reasoning, invariants, compatibility constraints, or important trade-offs.
-- Remove dead code, unused imports, debug logging, commented-out implementations, and temporary workarounds before finishing.
-- Do not silently swallow errors. Return, propagate, log, or translate errors at the correct architectural boundary.
-- Never hard-code secrets, credentials, private keys, tokens, environment-specific identifiers, or sensitive user data.
-
-## Testing and verification
-
-- Add or update tests for meaningful behavior changes.
-- Prioritize tests for:
-  - core business logic;
-  - important failure cases;
-  - security-sensitive behavior;
-  - regressions fixed by the change; and
-  - public interfaces.
-- Avoid tests that only assert implementation details or duplicate TypeScript's type checking.
-- After each meaningful change, run the relevant formatter, linter, type checker, unit or integration tests, and build command, when practical.
-- Fix failures caused by the implementation. Do not make unrelated repository-wide changes merely to silence pre-existing failures.
-- When a required check cannot be run, clearly state which check was skipped and why.
-
-## Documentation
-
-- Update documentation when behavior, configuration, commands, environment variables, APIs, schemas, or architecture changes.
-- Document important assumptions and non-obvious decisions close to the relevant code.
-- Keep documentation concise and synchronized with the actual implementation.
-- Do not generate large explanatory documents unless requested.
+- After each change, run the formatter, linter, type checker, and the tests that cover it. Run the repository's full check before you commit.
+- Prove the result on the real thing: run it, read the output, inspect the diff. "It compiles" is not proof.
+- Fix the failures you caused. Report failures that were already there. Do not change unrelated code to silence them.
+- Name every check you skipped, and why.
+- Update docs when behavior, config, commands, environment variables, APIs, or architecture change. Keep them short and true to the code.
+- Write replies and docs in short, plain sentences, following the **unslop** skill. Lead with the result.
