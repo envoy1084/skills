@@ -8,7 +8,7 @@
     {
       "name": "envoy-skills",
       "source": "./",
-      "description": "Effect v4 workspace skills: scaffolding, style, TSDoc, tests, packages, dependencies, and changesets, plus testing guidelines and test pruning."
+      "description": "Effect v4 workspace skills: scaffolding, style, TSDoc, tests, packages, dependencies, and changesets, plus testing guidelines, test pruning, verification skills, reflect, and the gilfoyle-mode working style."
     },
     {
       "name": "tstack-pr",

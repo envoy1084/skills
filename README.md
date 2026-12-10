@@ -15,6 +15,10 @@ they work in Claude Code, Codex, and other agents that support skills.
 | `scaffold-workspace` | "scaffold a new project" | Creates a pnpm + TS 7 + Effect v4 workspace laid out like the Effect repository (dprint, oxlint with Effect's rules, `tsc -b`, jsdocs, codegen, doctest, tstyche), with hardened GitHub workflows and, for npm packages, verified provenance releases. |
 | `testing-guidelines` | (automatic) | Adds a test only when it guards behavior no other test guards, and writes it from the requirement so it fails when that behavior breaks and passes when only the internals change. |
 | `prune-tests` | `/prune-tests` | Deletes tests that guard no behavior, rewrites tests pinned to implementation, and reports a ledger of every change. |
+| `gilfoyle-mode` | `/gilfoyle-mode` | My working style, shaped like pstack's `poteto-mode`: triggers that route to the other skills, 13 principles, 7 playbooks (investigation, bug fix, feature, refactoring, prototype, multi-phase plan, opening a PR), and a `worker.md` every subagent reads first. |
+| `create-verification-skill` | `/create-verification-skill` | Generates a project skill (`.claude/skills/verify-<app>/`) that launches the real app, drives it like a user and captures proof. Adapted from pstack. |
+| `maintain-verification-skill` | `/maintain-verification-skill` | Keeps that skill and its feature map true to the app, with one commit of proven corrections. Adapted from pstack. |
+| `reflect` | `/reflect` | Turns lessons from a conversation into edits on own skills, `gilfoyle-mode`, global instructions or checks. Never edits `vendor/`. |
 
 ## External skills
 
@@ -28,7 +32,7 @@ the skills above.
 | [emilkowalski/skills](https://github.com/emilkowalski/skills) | `animation-performance`, `animation-vocabulary`, `apple-design`, `ask-sonner`, `choreograph`, `find-animation-opportunities`, `gestures`, `improve-animations`, `learn-taste`, `pick-ui-library`, `remove-animations`, `review-animations` | Specialised motion: choreography, gestures, performance, reviews |
 | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | `better-accessibility`, `better-colors`, `better-interface`, `better-layout`, `better-motion`, `better-typography`, `better-ui`, `better-writing`, `break`, `build-design`, `explain-interface`, `interface-review`, `variant` | Interface quality |
 | [vercel-labs/skills](https://github.com/vercel-labs/skills) | `find-skills` | Finding more skills |
-| [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) (pstack) | `benchmark-checklist`, `blast-radius`, `correct`, `create-formal-verification-skill`, `maintain-formal-verification-skill`, `tdd`, `technical-writing`, `unslop`, `why` | Proving changes safe, turning repeated mistakes into checks, regression-first fixes, benchmarks, formal verification, technical writing. Run them by name (`/blast-radius`); they do not trigger on their own. |
+| [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) (pstack) | `benchmark-checklist`, `blast-radius`, `bro`, `correct`, `create-formal-verification-skill`, `maintain-formal-verification-skill`, `reframe`, `statechart`, `tdd`, `technical-writing`, `unslop`, `why` | Proving changes safe, turning repeated mistakes into checks, regression-first fixes, benchmarks, formal verification with statecharts, design rationale, expert vocabulary, technical writing. Run them by name (`/blast-radius`); they do not trigger on their own. pstack's principles live inside `gilfoyle-mode` as edited copies. |
 
 Where two collections cover the same job, one is kept: `break` over `break-ui`, `variant` over
 `prototype`, `better-motion` over `animate`, and `better-interface`, `interface-review` and
