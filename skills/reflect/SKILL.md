@@ -18,7 +18,7 @@ Keep a finding only if it will still hold in six months, would change what a fut
 - **An own skill was wrong or missing a step.** Edit `skills/<name>/` in the envoy1084/skills repository (find its checkout with `git remote -v` showing `envoy1084/skills`).
 - **A skill should have fired and did not.** Tune that skill's `description`.
 - **A working-style rule that spans tasks.** Edit gilfoyle-mode: a principle, a playbook step, or a trigger in its `SKILL.md`.
-- **A rule for every session and every repository.** Edit `~/.codex/AGENTS.md` (`~/.claude/CLAUDE.md` links to it), then copy it over `global/AGENTS.md` in the skills repository. Keep it short. Always-on text costs every session.
+- **A rule for every session and every repository.** Edit `~/.codex/AGENTS.md` (`~/.claude/CLAUDE.md` links to it). Keep it short. Always-on text costs every session.
 - **A vendored skill was wrong.** Never edit `vendor/`. `pnpm sync` overwrites it. Record the problem as an upstream issue to file, or add an override rule to gilfoyle-mode.
 - **A fact about one project.** Leave it to that project's own agent files.
 

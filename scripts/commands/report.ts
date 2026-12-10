@@ -69,23 +69,9 @@ const installedSkills = Effect.fnUntraced(function*(home: string) {
   return installed
 })
 
-const linksTo = Effect.fnUntraced(function*(link: string, target: string) {
-  const fs = yield* FileSystem.FileSystem
-  const path = yield* Path.Path
-  const entries = yield* fs
-    .readDirectoryEntries(path.dirname(link))
-    .pipe(Effect.orElseSucceed(() => []))
-  const entry = Arr.findFirst(entries, (candidate) => candidate.name === path.basename(link))
-  if (Option.isNone(entry) || entry.value.type !== "SymbolicLink") return false
-  const resolved = yield* fs.realPath(link).pipe(Effect.option)
-  const expected = yield* fs.realPath(target).pipe(Effect.option)
-  return Option.isSome(resolved) && Option.isSome(expected) && resolved.value === expected.value
-})
-
 /**
  * Compares the skills installed globally on this machine (`~/.agents/skills`, `~/.claude/skills`
- * and the `npx skills` lock) and `~/.codex/AGENTS.md` with `vendor/vendor.json`, `skills/` and
- * `global/AGENTS.md`. Read-only.
+ * and the `npx skills` lock) with `vendor/vendor.json` and `skills/`. Read-only.
  */
 export const report = Effect.fn("report")(
   function*(json: boolean) {
@@ -153,18 +139,10 @@ export const report = Effect.fn("report")(
       [...vendored.keys(), ...ownSkills],
       (name) => !installed.has(name) && !ignored.has(name)
     )
-    const codexAgents = path.join(home, ".codex/AGENTS.md")
-    const codex = yield* fs.readFileString(codexAgents).pipe(Effect.option)
-    const backup = yield* fs.readFileString(files.agents).pipe(Effect.option)
-    const agentsMd = {
-      backupMatches: Option.isSome(codex) && Option.isSome(backup) && codex.value === backup.value,
-      claudeLinked: yield* linksTo(path.join(home, ".claude/CLAUDE.md"), codexAgents)
-    }
-
     if (json) {
       return yield* Console.log(
         Formatter.formatJson(
-          { toAdd, commitChanged, untracked, notInstalled, agentsMd },
+          { toAdd, commitChanged, untracked, notInstalled },
           { space: 2 }
         )
       )
@@ -194,17 +172,7 @@ export const report = Effect.fn("report")(
       "Installed with no recorded source: copy into skills/ or add to ignore.json",
       Arr.map(untracked, (item) => `${item.name}  ${item.location}`)
     )
-    yield* section("In this repository, not installed globally", notInstalled)
-    return yield* Console.log(
-      Arr.join(
-        [
-          "\nGlobal instructions",
-          `  ~/.codex/AGENTS.md ${agentsMd.backupMatches ? "matches" : "DIFFERS from"} global/AGENTS.md`,
-          `  ~/.claude/CLAUDE.md ${agentsMd.claudeLinked ? "links to" : "is NOT linked to"} ~/.codex/AGENTS.md`
-        ],
-        "\n"
-      )
-    )
+    return yield* section("In this repository, not installed globally", notInstalled)
   },
   Effect.catchTag("PlatformError", (cause) => SetupError.make({ message: String(cause) }))
 )

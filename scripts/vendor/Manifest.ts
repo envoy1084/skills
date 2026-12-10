@@ -48,8 +48,7 @@ export const paths = Effect.fnUntraced(function*(root: string) {
     vendor: path.join(root, "vendor"),
     manifest: path.join(root, "vendor/vendor.json"),
     marketplace: path.join(root, ".claude-plugin/marketplace.json"),
-    ignore: path.join(root, ".agents/skills/sync-skills/ignore.json"),
-    agents: path.join(root, "global/AGENTS.md")
+    ignore: path.join(root, ".agents/skills/sync-skills/ignore.json")
   }
 })
 

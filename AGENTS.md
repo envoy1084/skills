@@ -12,12 +12,11 @@ anything.
 - `.claude-plugin/marketplace.json`: the same skills as Claude Code plugins (`pnpm sync` writes the
   external entries).
 - `.agents/skills/`: skills for this repository only (`sync-skills`).
-- `global/AGENTS.md`: a backup of the user's global agent instructions.
 - `scripts/`: the repository's tooling, one Effect CLI (`node scripts/bin.ts <command>`).
 - `scratchpad/`: ad hoc probes: `scratchpad/<name>.ts`, run with `node`, deleted afterwards (git
   ignores everything there but its skeleton).
 
-`skills/`, `vendor/`, `.agents/` and `global/` are content: dprint and oxlint skip them, and the
+`skills/`, `vendor/` and `.agents/` are content: dprint and oxlint skip them, and the
 scaffold templates inside `skills/scaffold-workspace/assets/` keep their placeholders.
 
 ## Commands
@@ -38,7 +37,7 @@ scaffold templates inside `skills/scaffold-workspace/assets/` keep their placeho
 
 ## Rules
 
-- When the user installs or removes skills globally, or edits their global AGENTS.md, follow
+- When the user installs or removes skills globally, follow
   `.agents/skills/sync-skills/SKILL.md`.
 - Test a changed skill on a throwaway project before committing it.
 - Never push without being asked.

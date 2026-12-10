@@ -1,6 +1,6 @@
 ---
 name: sync-skills
-description: Syncs this repository with the skills and agent instructions installed globally on this machine (~/.agents/skills, ~/.claude/skills, ~/.codex/AGENTS.md) by updating vendor/vendor.json, skills/ and global/AGENTS.md. Use when the user says "sync skills", "sync my skills", "I installed new skills", "update the vendor list from what I have installed", or changed their global AGENTS.md. Only for the envoy1084/skills repository.
+description: Syncs this repository with the skills installed globally on this machine (~/.agents/skills, ~/.claude/skills) by updating vendor/vendor.json and skills/. Use when the user says "sync skills", "sync my skills", "I installed new skills", "update the vendor list from what I have installed". Only for the envoy1084/skills repository.
 metadata:
   internal: true
 ---
@@ -15,10 +15,8 @@ metadata:
 - `.claude-plugin/marketplace.json`: the same, as Claude Code plugins (`pnpm sync` writes the
   external entries).
 
-`global/AGENTS.md` is a backup of the user's global agent instructions; nothing installs it.
-
 The user installs skills on their machine first. This skill makes the repository match: it edits
-`vendor/vendor.json` (and `skills/`, `ignore.json`, `global/AGENTS.md`), then lets `pnpm sync` do the
+`vendor/vendor.json` (and `skills/`, `ignore.json`), then lets `pnpm sync` do the
 copying.
 
 ## 1. Report
@@ -34,11 +32,8 @@ pnpm report    # or: pnpm report --json
 | Different commit than vendored | The user installed a newer (or older) version | Move the collection's `commit` to the installed one |
 | No recorded source | A skill folder with no lock entry (hand-made or copied) | Ask: copy into `skills/` as the user's own, or add to `ignore.json` |
 | In this repository, not installed globally | Vendored or own skills the user does not have installed | Ask before removing a vendored skill; own skills are expected here |
-| Global instructions | Whether `~/.codex/AGENTS.md` matches `global/AGENTS.md` | Copy `~/.codex/AGENTS.md` over `global/AGENTS.md` |
 
-Apply default actions without asking. Ask about the "ask" rows in one round. Show
-`diff -u global/AGENTS.md ~/.codex/AGENTS.md` before copying when the change is large. When the
-user says to ignore a skill, add it to `ignore.json` so the report stops raising it.
+Apply default actions without asking. Ask about the "ask" rows in one round. When the user says to ignore a skill, add it to `ignore.json` so the report stops raising it.
 
 ## 2. Edit `vendor/vendor.json`
 

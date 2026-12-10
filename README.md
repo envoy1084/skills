@@ -70,11 +70,6 @@ Each collection is its own plugin. Third-party marketplaces do not auto-update; 
 - An authenticated [GitHub CLI](https://cli.github.com) (`gh`) for the PR skills.
 - `python3` for `babysit-pr`'s `pr-wait` script.
 
-## Global agent instructions
-
-[`global/AGENTS.md`](global/AGENTS.md) is a backup of my global agent instructions
-(`~/.codex/AGENTS.md`, with `~/.claude/CLAUDE.md` linked to it). Nothing installs it.
-
 ## Developing
 
 The repository is a pnpm workspace laid out like the Effect repository (TypeScript 7, Effect v4,
