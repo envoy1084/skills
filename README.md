@@ -13,6 +13,8 @@ they work in Claude Code, Codex, and other agents that support skills.
 | `dependencies` | (automatic) | Pins exact latest versions, keeps the pnpm catalog for shared deps, ranges for libraries. |
 | `changesets` | (automatic) | Writes changesets and picks the version bump for published packages. |
 | `scaffold-workspace` | "scaffold a new project" | Creates a pnpm + TS 7 + Effect v4 workspace laid out like the Effect repository (dprint, oxlint with Effect's rules, `tsc -b`, jsdocs, codegen, doctest, tstyche), with hardened GitHub workflows and, for npm packages, verified provenance releases. |
+| `testing-guidelines` | (automatic) | Adds a test only when it guards behavior no other test guards, and writes it from the requirement so it fails when that behavior breaks and passes when only the internals change. |
+| `prune-tests` | `/prune-tests` | Deletes tests that guard no behavior, rewrites tests pinned to implementation, and reports a ledger of every change. |
 
 ## External skills
 
