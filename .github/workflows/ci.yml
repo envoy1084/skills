@@ -1,5 +1,6 @@
 # Pull requests, pushes to main, the merge queue and manual runs. Each job runs one stage of
-# `pnpm check`, so a failure names the stage; tests also run on the oldest supported Node.
+# `pnpm check`, so a failure names the stage; tests also run on the oldest supported Node. The jobs
+# start together: none waits for another, so the run takes as long as its slowest job.
 # `sync --check` fails when vendor/ differs from the commits pinned in vendor/vendor.json.
 name: CI
 
@@ -36,7 +37,6 @@ jobs:
 
   types:
     name: Types
-    needs: static
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -51,7 +51,6 @@ jobs:
 
   test:
     name: Test (Node ${{ matrix.node || 'from .node-version' }})
-    needs: static
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
