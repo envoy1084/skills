@@ -1,14 +1,11 @@
 {
   "$schema": "https://raw.githubusercontent.com/oxc-project/oxc/main/npm/oxlint/configuration_schema.json",
   "extends": [
-    "./node_modules/@effect-kit/oxc/oxlintrc.json"
+    "./node_modules/@effect-kit/oxc/oxlintrc.json",
+    "./node_modules/@interfere/landmines/configs/recommended.json"
   ],
   "jsPlugins": [
-    "@effect-kit/oxc/oxlint",
-    {
-      "name": "landmines-testing",
-      "specifier": "@interfere/landmines/testing"
-    }
+    "@effect-kit/oxc/oxlint"
   ],
   "ignorePatterns": [
     "**/dist",
@@ -36,12 +33,7 @@
         ],
         "checkRelativeIndexImports": true
       }
-    ],
-    "landmines-testing/no-fixed-sleep": "error",
-    "landmines-testing/no-flake-masking": "error",
-    "landmines-testing/no-test-doubles": "error",
-    "landmines-testing/no-unsignaled-poll": "error",
-    "landmines-testing/strict-msw": "error"
+    ]
   },
   "overrides": [
     {
