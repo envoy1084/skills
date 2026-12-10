@@ -100,7 +100,9 @@ export const report = Effect.fn("report")(
       const location = installed.get(name) ?? ""
       if (ignored.has(name) || ownSkills.has(name) || vendored.has(name)) {
         const collection = vendored.get(name)
-        const commit = lock[name]?.commit
+        // Skills installed from this repository record its commit, not the upstream one.
+        const entry = lock[name]
+        const commit = entry?.source === collection?.repo ? entry?.commit : undefined
         if (collection !== undefined && commit !== undefined && commit !== collection.commit) {
           commitChanged.push({
             name,
