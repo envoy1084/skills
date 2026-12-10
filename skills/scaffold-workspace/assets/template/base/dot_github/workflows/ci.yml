@@ -1,5 +1,6 @@
 # Pull requests, pushes to main, the merge queue and manual runs. Each job runs one stage of
-# `pnpm check`, so a failure names the stage; tests also run on the oldest supported Node.
+# `pnpm check`, so a failure names the stage; tests also run on the oldest supported Node. The jobs
+# start together: none waits for another, so the run takes as long as its slowest job.
 name: CI
 
 on:
@@ -50,7 +51,13 @@ jobs:
 
   types:
     name: Types
-    needs: static
+    # @@publish
+    if: >-
+      github.event_name != 'pull_request' ||
+      github.event.pull_request.user.login != 'github-actions[bot]' ||
+      github.event.pull_request.head.repo.full_name != github.repository ||
+      github.head_ref != 'changeset-release/main'
+    # @@end
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -67,7 +74,13 @@ jobs:
 
   build:
     name: Build
-    needs: static
+    # @@publish
+    if: >-
+      github.event_name != 'pull_request' ||
+      github.event.pull_request.user.login != 'github-actions[bot]' ||
+      github.event.pull_request.head.repo.full_name != github.repository ||
+      github.head_ref != 'changeset-release/main'
+    # @@end
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -85,7 +98,13 @@ jobs:
 
   test:
     name: Test (Node ${{ matrix.node || 'from .node-version' }})
-    needs: static
+    # @@publish
+    if: >-
+      github.event_name != 'pull_request' ||
+      github.event.pull_request.user.login != 'github-actions[bot]' ||
+      github.event.pull_request.head.repo.full_name != github.repository ||
+      github.head_ref != 'changeset-release/main'
+    # @@end
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -115,9 +134,9 @@ jobs:
         with:
           persist-credentials: false
       # Annotations instead of code scanning: SARIF uploads would need `security-events: write`.
-      - uses: zizmorcore/zizmor-action@v0.8.1
+      - uses: zizmorcore/zizmor-action@v0.9.2
         with:
-          version: 1.32.0
+          version: 1.33.1
           config: .github/zizmor.yml
           advanced-security: false
           annotations: true
