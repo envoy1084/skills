@@ -91,7 +91,7 @@ call it). No JavaScript under `scripts/`: `pnpm lint` fails on `.js`/`.mjs`/`.cj
 ## Dependencies
 
 - Root and development dependencies are exact versions; published packages declare ranges
-  (`^4.1.5`) for `dependencies` and `peerDependencies`. `effect` is a peer of every library.
+  (`^4.2.1`) for `dependencies` and `peerDependencies`. `effect` is a peer of every library.
 - The pnpm catalog holds versions more than one package.json uses.
 - New releases must be a day old before they install (`minimumReleaseAge`), except `effect`,
   `@effect/*` and `@effect-kit/*`. Dependency install scripts are denied unless listed in
