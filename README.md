@@ -19,6 +19,7 @@ they work in Claude Code, Codex, and other agents that support skills.
 | `create-verification-skill`   | `/create-verification-skill`   | Generates a project skill (`.claude/skills/verify-<app>/`) that launches the real app, drives it like a user and captures proof. Adapted from pstack.                                                                                                              |
 | `maintain-verification-skill` | `/maintain-verification-skill` | Keeps that skill and its feature map true to the app, with one commit of proven corrections. Adapted from pstack.                                                                                                                                                  |
 | `reflect`                     | `/reflect`                     | Turns lessons from a conversation into edits on own skills, `gilfoyle-mode`, global instructions or checks. Never edits `vendor/`.                                                                                                                                 |
+| `faster-ci`                   | `/faster-ci`                   | Makes CI faster without checking less: a timing script finds where runs spend time, then waiting, setup, caches, slow tests, sharding and PR test selection are fixed cheapest first, each with before and after numbers.                                          |
 
 ## External skills
 
