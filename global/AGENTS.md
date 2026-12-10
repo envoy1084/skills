@@ -13,15 +13,18 @@ When working inside a Git repository, use a `research/` folder at the repository
 
 ```
 research/
-├── scratchpad/          # temporary work: throwaway scripts, experiments, notes, intermediate output
+├── scratchpad/                  # temporary work: throwaway scripts, experiments, notes, intermediate output
 ├── plan/
-│   ├── 001-<slug>.md    # numbered, phase-wise implementation plans
+│   ├── 001-<slug>.md            # numbered, phase-wise implementation plans
 │   └── 002-<slug>.md
-└── progress.md          # running log of completed plans and current state
+└── progress/
+    ├── 001-1-<slug>.md          # one file per plan phase: <plan>-<phase>-<phase slug>
+    ├── 001-2-<slug>.md
+    └── 000-<date>-<slug>.md     # work that has no plan
 ```
 
 - `research/` is local working state and is never committed. When creating it, add `research/` to `.git/info/exclude` (not `.gitignore`), and never stage or commit anything inside it.
-- Read existing `research/plan/` and `research/progress.md` before starting work, and continue from them when they are relevant.
+- Before starting work, read `research/plan/` and the newest files in `research/progress/`, and continue from them when they are relevant. An older repository may still have a single `research/progress.md`: read it too, and write new entries to `progress/`.
 
 ### `scratchpad/`
 
@@ -41,15 +44,40 @@ research/
   - **Open questions / risks**.
 - Keep the plan up to date when the approach changes during implementation.
 
-### `progress.md`
+### `progress/`
 
-- After each plan (or a phase of a long plan) is completed, append an entry. Newest entries go at the bottom.
-- Each entry should include:
-  - Date and the plan it relates to (e.g. `001-auth-flow`).
-  - **Done**: what was implemented, with relevant commits.
-  - **Deferred**: what was postponed and why.
-  - **Issues / notes**: problems found, decisions made, skipped checks, follow-ups.
-  - **Next**: the next step.
+- Write one file per plan phase when the phase ends, whether it finished, stopped part-way, or is blocked: `research/progress/001-2-billing-api.md` is phase 2 of plan `001`. Work without a plan gets `000-<YYYY-MM-DD>-<slug>.md`.
+- Update the phase's file if you come back to the same phase. Never rewrite another phase's file; correct it in the newest file instead.
+- Each file uses this shape, and drops a section only when it would be empty:
+
+  ```markdown
+  # 001-2 Billing API
+
+  Plan: [001-billing-export](../plan/001-billing-export.md), phase 2
+  Status: done | partial | blocked
+  Date: 2026-12-10
+
+  ## Done
+  - What changed, with the commits (`abc1234 feat(billing): add the export endpoint`).
+
+  ## Verified
+  - Each check that ran and its result (`pnpm check`: pass). Checks that could not run, and why.
+
+  ## Deferred
+  - What was postponed, why, and where it goes next (a later phase, a new plan, or the user).
+
+  ## Blocked
+  - What is blocked, on what, and what would unblock it (a decision, access, a fix upstream).
+
+  ## Notes
+  - Decisions and the reason for each, surprises, and deviations from the plan.
+
+  ## Next
+  - The first concrete step for whoever picks this up.
+  ```
+
+- `Status` is `done` when every change in the phase landed and was verified, `partial` when some did, and `blocked` when the phase cannot continue without something outside the agent's control.
+- Write what a reader needs to continue without the conversation: commit hashes, file paths, commands, and numbers, not narration.
 
 ## Scope and implementation
 
