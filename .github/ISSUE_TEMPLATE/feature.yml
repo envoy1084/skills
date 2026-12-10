@@ -1,0 +1,16 @@
+name: Skill request
+description: Propose a new skill, a change to one, or an external skill to vendor.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: The task agents get wrong today, or the workflow you want captured.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: The skill or change you have in mind. For an external skill, link its repository.

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Unsafe skill or security problem
+    url: https://github.com/envoy1084/skills/security/advisories/new
+    about: Report privately. Never post exploit details in a public issue.

@@ -6,19 +6,19 @@ they work in Claude Code, Codex, and other agents that support skills.
 
 ## Skills
 
-| Skill | Say | What it does |
-|---|---|---|
-| `effect-conventions` | (automatic) | Writes, documents and tests Effect v4 code the way the Effect source does: modules, data types, `dual` APIs, services, errors, TSDoc with doctests, tests, manifests and tooling, checked against a clone of Effect-TS/effect. |
-| `package-development` | "add a package" | Adds or publishes a workspace package with full npm metadata, source-first exports and a `tsc -b` build. |
-| `dependencies` | (automatic) | Pins exact latest versions, keeps the pnpm catalog for shared deps, ranges for libraries. |
-| `changesets` | (automatic) | Writes changesets and picks the version bump for published packages. |
-| `scaffold-workspace` | "scaffold a new project" | Creates a pnpm + TS 7 + Effect v4 workspace laid out like the Effect repository (dprint, oxlint with Effect's rules, `tsc -b`, jsdocs, codegen, doctest, tstyche), with hardened GitHub workflows and, for npm packages, verified provenance releases. |
-| `testing-guidelines` | (automatic) | Adds a test only when it guards behavior no other test guards, and writes it from the requirement so it fails when that behavior breaks and passes when only the internals change. |
-| `prune-tests` | `/prune-tests` | Deletes tests that guard no behavior, rewrites tests pinned to implementation, and reports a ledger of every change. |
-| `gilfoyle-mode` | `/gilfoyle-mode` | My working style, shaped like pstack's `poteto-mode`: triggers that route to the other skills, 13 principles, 7 playbooks (investigation, bug fix, feature, refactoring, prototype, multi-phase plan, opening a PR), and a `worker.md` every subagent reads first. |
-| `create-verification-skill` | `/create-verification-skill` | Generates a project skill (`.claude/skills/verify-<app>/`) that launches the real app, drives it like a user and captures proof. Adapted from pstack. |
-| `maintain-verification-skill` | `/maintain-verification-skill` | Keeps that skill and its feature map true to the app, with one commit of proven corrections. Adapted from pstack. |
-| `reflect` | `/reflect` | Turns lessons from a conversation into edits on own skills, `gilfoyle-mode`, global instructions or checks. Never edits `vendor/`. |
+| Skill                         | Say                            | What it does                                                                                                                                                                                                                                                       |
+| ----------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `effect-conventions`          | (automatic)                    | Writes, documents and tests Effect v4 code the way the Effect source does: modules, data types, `dual` APIs, services, errors, TSDoc with doctests, tests, manifests and tooling, checked against a clone of Effect-TS/effect.                                     |
+| `package-development`         | "add a package"                | Adds or publishes a workspace package with full npm metadata, source-first exports and a `tsc -b` build.                                                                                                                                                           |
+| `dependencies`                | (automatic)                    | Pins exact latest versions, keeps the pnpm catalog for shared deps, ranges for libraries.                                                                                                                                                                          |
+| `changesets`                  | (automatic)                    | Writes changesets and picks the version bump for published packages.                                                                                                                                                                                               |
+| `scaffold-workspace`          | "scaffold a new project"       | Creates a pnpm + TS 7 + Effect v4 workspace laid out like the Effect repository (dprint, oxlint with Effect's rules, `tsc -b`, jsdocs, codegen, doctest, tstyche), with hardened GitHub workflows and, for npm packages, verified provenance releases.             |
+| `testing-guidelines`          | (automatic)                    | Adds a test only when it guards behavior no other test guards, and writes it from the requirement so it fails when that behavior breaks and passes when only the internals change.                                                                                 |
+| `prune-tests`                 | `/prune-tests`                 | Deletes tests that guard no behavior, rewrites tests pinned to implementation, and reports a ledger of every change.                                                                                                                                               |
+| `gilfoyle-mode`               | `/gilfoyle-mode`               | My working style, shaped like pstack's `poteto-mode`: triggers that route to the other skills, 13 principles, 7 playbooks (investigation, bug fix, feature, refactoring, prototype, multi-phase plan, opening a PR), and a `worker.md` every subagent reads first. |
+| `create-verification-skill`   | `/create-verification-skill`   | Generates a project skill (`.claude/skills/verify-<app>/`) that launches the real app, drives it like a user and captures proof. Adapted from pstack.                                                                                                              |
+| `maintain-verification-skill` | `/maintain-verification-skill` | Keeps that skill and its feature map true to the app, with one commit of proven corrections. Adapted from pstack.                                                                                                                                                  |
+| `reflect`                     | `/reflect`                     | Turns lessons from a conversation into edits on own skills, `gilfoyle-mode`, global instructions or checks. Never edits `vendor/`.                                                                                                                                 |
 
 ## External skills
 
@@ -26,13 +26,13 @@ Skills from other repositories, copied unchanged into [`vendor/`](vendor) at a p
 with its upstream license and a `SOURCE.md` saying where it came from. They install together with
 the skills above.
 
-| Source | Skills | For |
-|---|---|---|
-| [t3dotgg/tstack](https://github.com/t3dotgg/tstack) | `file-pr`, `babysit-pr`, `leaving-pr-comments` | Filing PRs, driving them through CI and review |
-| [emilkowalski/skills](https://github.com/emilkowalski/skills) | `animation-performance`, `animation-vocabulary`, `apple-design`, `ask-sonner`, `choreograph`, `find-animation-opportunities`, `gestures`, `improve-animations`, `learn-taste`, `pick-ui-library`, `remove-animations`, `review-animations` | Specialised motion: choreography, gestures, performance, reviews |
-| [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | `better-accessibility`, `better-colors`, `better-interface`, `better-layout`, `better-motion`, `better-typography`, `better-ui`, `better-writing`, `break`, `build-design`, `explain-interface`, `interface-review`, `variant` | Interface quality |
-| [vercel-labs/skills](https://github.com/vercel-labs/skills) | `find-skills` | Finding more skills |
-| [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) (pstack) | `benchmark-checklist`, `blast-radius`, `bro`, `correct`, `create-formal-verification-skill`, `maintain-formal-verification-skill`, `reframe`, `statechart`, `tdd`, `technical-writing`, `unslop`, `why` | Proving changes safe, turning repeated mistakes into checks, regression-first fixes, benchmarks, formal verification with statecharts, design rationale, expert vocabulary, technical writing. Run them by name (`/blast-radius`); they do not trigger on their own. pstack's principles live inside `gilfoyle-mode` as edited copies. |
+| Source                                                                        | Skills                                                                                                                                                                                                                                     | For                                                                                                                                                                                                                                                                                                                                    |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [t3dotgg/tstack](https://github.com/t3dotgg/tstack)                           | `file-pr`, `babysit-pr`, `leaving-pr-comments`                                                                                                                                                                                             | Filing PRs, driving them through CI and review                                                                                                                                                                                                                                                                                         |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills)                 | `animation-performance`, `animation-vocabulary`, `apple-design`, `ask-sonner`, `choreograph`, `find-animation-opportunities`, `gestures`, `improve-animations`, `learn-taste`, `pick-ui-library`, `remove-animations`, `review-animations` | Specialised motion: choreography, gestures, performance, reviews                                                                                                                                                                                                                                                                       |
+| [jakubkrehel/skills](https://github.com/jakubkrehel/skills)                   | `better-accessibility`, `better-colors`, `better-interface`, `better-layout`, `better-motion`, `better-typography`, `better-ui`, `better-writing`, `break`, `build-design`, `explain-interface`, `interface-review`, `variant`             | Interface quality                                                                                                                                                                                                                                                                                                                      |
+| [vercel-labs/skills](https://github.com/vercel-labs/skills)                   | `find-skills`                                                                                                                                                                                                                              | Finding more skills                                                                                                                                                                                                                                                                                                                    |
+| [cursor/plugins](https://github.com/cursor/plugins/tree/main/pstack) (pstack) | `benchmark-checklist`, `blast-radius`, `bro`, `correct`, `create-formal-verification-skill`, `maintain-formal-verification-skill`, `reframe`, `statechart`, `tdd`, `technical-writing`, `unslop`, `why`                                    | Proving changes safe, turning repeated mistakes into checks, regression-first fixes, benchmarks, formal verification with statecharts, design rationale, expert vocabulary, technical writing. Run them by name (`/blast-radius`); they do not trigger on their own. pstack's principles live inside `gilfoyle-mode` as edited copies. |
 
 Where two collections cover the same job, one is kept: `break` over `break-ui`, `variant` over
 `prototype`, `better-motion` over `animate`, and `better-interface`, `interface-review` and
@@ -76,15 +76,18 @@ Each collection is its own plugin. Third-party marketplaces do not auto-update; 
 
 ## Developing
 
-The repository is a pnpm workspace with one Effect v4 tool, [`tools/cli`](tools/cli) (`skills-dev`):
+The repository is a pnpm workspace laid out like the Effect repository (TypeScript 7, Effect v4,
+dprint, oxlint, Vitest, lefthook). Its tooling is one Effect CLI in [`scripts/`](scripts):
 
 ```bash
 pnpm install
 pnpm sync           # copy the skills listed in vendor/vendor.json into vendor/, update the marketplace
 pnpm sync --check   # fail if vendor/ differs from the pinned commits
 pnpm report         # compare skills installed on this machine with this repository
-pnpm check          # format, lint, typecheck and sync --check
+pnpm check          # format, lint, typecheck, cycles, tests and sync --check
 ```
+
+[`AGENTS.md`](AGENTS.md) and [`CONTRIBUTING.md`](CONTRIBUTING.md) have the details.
 
 To bring in skills you installed globally, ask an agent in this repository to "sync skills": the
 repository-only `sync-skills` skill (`.agents/skills`) reads `pnpm report`, edits

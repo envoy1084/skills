@@ -1,0 +1,30 @@
+name: Skill problem
+description: A skill gives wrong instructions, misses a step, or fails to run.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Harmful or unsafe skills go through [private reporting](https://github.com/envoy1084/skills/security/advisories/new), not here.
+        Redact API keys, tokens and credentials.
+  - type: input
+    id: skill
+    attributes:
+      label: Skill
+      description: The skill's name, and the commit or install date.
+      placeholder: "prune-tests, installed 2026-12-10"
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent
+      description: The agent and model that ran it.
+      placeholder: "Claude Code, Opus 5.5"
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened
+      description: What you asked for, what the agent did, and what the skill should have made it do.
+    validations:
+      required: true
