@@ -33,7 +33,7 @@
     {
       "name": "pstack",
       "source": "./vendor/pstack",
-      "description": "From cursor/plugins (pstack by poteto): prove changes safe, encode repeated mistakes as checks, regression-first fixes, benchmarks, formal verification and plain technical writing."
+      "description": "From cursor/plugins (pstack by poteto): prove changes safe, encode repeated mistakes as checks, regression-first fixes, benchmarks, formal verification with statecharts, design rationale, expert vocabulary and plain technical writing."
     }
   ]
 }
