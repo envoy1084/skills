@@ -21,6 +21,25 @@ they work in Claude Code, Codex, and other agents that support skills.
 | `reflect`                     | `/reflect`                     | Turns lessons from a conversation into edits on own skills, `gilfoyle-mode`, global instructions or checks. Never edits `vendor/`.                                                                                                                                 |
 | `faster-ci`                   | `/faster-ci`                   | Makes CI faster without checking less: a timing script finds where runs spend time, then waiting, setup, caches, slow tests, sharding and PR test selection are fixed cheapest first, each with before and after numbers.                                          |
 
+## Film production
+
+Start with `film-production` for a new project or pick a specialist for a single change.
+The workflow covers live action, narrative, software, physical products and animation.
+The optional timing script needs Python 3. The media check also needs FFmpeg and FFprobe.
+
+| Skill                                                        | Use it to                                                                       |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| [`film-production`](skills/film-production/SKILL.md)         | Start a film from a brief, ask for missing brand assets and coordinate reviews. |
+| [`film-direction`](skills/film-direction/SKILL.md)           | Choose a concept, study references and write the timed treatment.               |
+| [`blender-character`](skills/blender-character/SKILL.md)     | Build reusable 3D characters, props, materials and product variants.            |
+| [`blender-performance`](skills/blender-performance/SKILL.md) | Rig and animate gestures, physical contact and mechanisms.                      |
+| [`blender-studio`](skills/blender-studio/SKILL.md)           | Light the set and integrate dimensional type and UI.                            |
+| [`cinematic-camera`](skills/cinematic-camera/SKILL.md)       | Plan lens movement, focus, transitions and continuity.                          |
+| [`film-edit`](skills/film-edit/SKILL.md)                     | Cut footage, match color, composite, caption and lock picture.                  |
+| [`film-score`](skills/film-score/SKILL.md)                   | Write a theme, arrange instruments and time music to picture.                   |
+| [`film-sound-design`](skills/film-sound-design/SKILL.md)     | Edit dialogue, ambience and effects, then mix and check stems.                  |
+| [`render-delivery`](skills/render-delivery/SKILL.md)         | Benchmark, render, patch, encode and check the final movie.                     |
+
 ## External skills
 
 Skills from other repositories, copied unchanged into [`vendor/`](vendor) at a pinned commit, each
